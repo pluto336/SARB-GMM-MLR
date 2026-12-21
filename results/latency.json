@@ -1,0 +1,9 @@
+{
+  "device_name": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "gpu_ms": 10.5,
+  "gpu_median_ms": 10.3,
+  "cpu_ms": 63.8,
+  "cpu_median_ms": 62.1,
+  "runs_gpu": 30,
+  "runs_cpu": 10
+}

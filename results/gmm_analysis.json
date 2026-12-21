@@ -1,0 +1,308 @@
+{
+  "p10": {
+    "feat_dim": 512,
+    "num_classes": 20,
+    "classes": [
+      {
+        "class": "aeroplane",
+        "n_known_positive": 20,
+        "n_lt_dim": true,
+        "eff_components": 2,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "bicycle",
+        "n_known_positive": 18,
+        "n_lt_dim": true,
+        "eff_components": 2,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "bird",
+        "n_known_positive": 35,
+        "n_lt_dim": true,
+        "eff_components": 3,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "boat",
+        "n_known_positive": 14,
+        "n_lt_dim": true,
+        "eff_components": 1,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "bottle",
+        "n_known_positive": 23,
+        "n_lt_dim": true,
+        "eff_components": 2,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "bus",
+        "n_known_positive": 28,
+        "n_lt_dim": true,
+        "eff_components": 3,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "car",
+        "n_known_positive": 79,
+        "n_lt_dim": true,
+        "eff_components": 3,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "cat",
+        "n_known_positive": 34,
+        "n_lt_dim": true,
+        "eff_components": 3,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "chair",
+        "n_known_positive": 44,
+        "n_lt_dim": true,
+        "eff_components": 3,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "cow",
+        "n_known_positive": 18,
+        "n_lt_dim": true,
+        "eff_components": 2,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "diningtable",
+        "n_known_positive": 23,
+        "n_lt_dim": true,
+        "eff_components": 2,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "dog",
+        "n_known_positive": 46,
+        "n_lt_dim": true,
+        "eff_components": 3,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "horse",
+        "n_known_positive": 19,
+        "n_lt_dim": true,
+        "eff_components": 2,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "motorbike",
+        "n_known_positive": 29,
+        "n_lt_dim": true,
+        "eff_components": 3,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "person",
+        "n_known_positive": 229,
+        "n_lt_dim": true,
+        "eff_components": 3,
+        "reg_covar": 0.002030692547559738
+      },
+      {
+        "class": "pottedplant",
+        "n_known_positive": 20,
+        "n_lt_dim": true,
+        "eff_components": 2,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "sheep",
+        "n_known_positive": 4,
+        "n_lt_dim": true,
+        "eff_components": 1,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "sofa",
+        "n_known_positive": 46,
+        "n_lt_dim": true,
+        "eff_components": 3,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "train",
+        "n_known_positive": 26,
+        "n_lt_dim": true,
+        "eff_components": 3,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "tvmonitor",
+        "n_known_positive": 27,
+        "n_lt_dim": true,
+        "eff_components": 3,
+        "reg_covar": 0.001
+      }
+    ],
+    "n_classes_lt_dim": 20,
+    "n_classes_degraded": 9,
+    "n_classes_single": 2,
+    "min_samples": 4,
+    "max_samples": 229,
+    "min_reg": 0.001,
+    "max_reg": 0.002030692547559738
+  },
+  "p50": {
+    "feat_dim": 512,
+    "num_classes": 20,
+    "classes": [
+      {
+        "class": "aeroplane",
+        "n_known_positive": 115,
+        "n_lt_dim": true,
+        "eff_components": 3,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "bicycle",
+        "n_known_positive": 127,
+        "n_lt_dim": true,
+        "eff_components": 3,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "bird",
+        "n_known_positive": 165,
+        "n_lt_dim": true,
+        "eff_components": 3,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "boat",
+        "n_known_positive": 90,
+        "n_lt_dim": true,
+        "eff_components": 3,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "bottle",
+        "n_known_positive": 126,
+        "n_lt_dim": true,
+        "eff_components": 3,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "bus",
+        "n_known_positive": 93,
+        "n_lt_dim": true,
+        "eff_components": 3,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "car",
+        "n_known_positive": 375,
+        "n_lt_dim": true,
+        "eff_components": 3,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "cat",
+        "n_known_positive": 194,
+        "n_lt_dim": true,
+        "eff_components": 3,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "chair",
+        "n_known_positive": 255,
+        "n_lt_dim": true,
+        "eff_components": 3,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "cow",
+        "n_known_positive": 79,
+        "n_lt_dim": true,
+        "eff_components": 3,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "diningtable",
+        "n_known_positive": 132,
+        "n_lt_dim": true,
+        "eff_components": 3,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "dog",
+        "n_known_positive": 215,
+        "n_lt_dim": true,
+        "eff_components": 3,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "horse",
+        "n_known_positive": 134,
+        "n_lt_dim": true,
+        "eff_components": 3,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "motorbike",
+        "n_known_positive": 129,
+        "n_lt_dim": true,
+        "eff_components": 3,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "person",
+        "n_known_positive": 1061,
+        "n_lt_dim": false,
+        "eff_components": 3,
+        "reg_covar": 0.0019018499553203584
+      },
+      {
+        "class": "pottedplant",
+        "n_known_positive": 141,
+        "n_lt_dim": true,
+        "eff_components": 3,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "sheep",
+        "n_known_positive": 45,
+        "n_lt_dim": true,
+        "eff_components": 3,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "sofa",
+        "n_known_positive": 171,
+        "n_lt_dim": true,
+        "eff_components": 3,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "train",
+        "n_known_positive": 138,
+        "n_lt_dim": true,
+        "eff_components": 3,
+        "reg_covar": 0.001
+      },
+      {
+        "class": "tvmonitor",
+        "n_known_positive": 154,
+        "n_lt_dim": true,
+        "eff_components": 3,
+        "reg_covar": 0.001
+      }
+    ],
+    "n_classes_lt_dim": 19,
+    "n_classes_degraded": 0,
+    "n_classes_single": 0,
+    "min_samples": 45,
+    "max_samples": 1061,
+    "min_reg": 0.001,
+    "max_reg": 0.0019018499553203584
+  }
+}

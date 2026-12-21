@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SARB-GMM · 部分标签多标签图像识别演示系统</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">G</div>
+      <div>
+        <h1>SARB-GMM 部分标签多标签识别系统</h1>
+        <p class="subtitle">Semantic-Aware Representation Blending · Gaussian Mixture Prototypes · Partial SupCon</p>
+      </div>
+    </div>
+    <div class="status" id="modelStatus"><span class="dot"></span><span>模型加载中…</span></div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab active" data-page="recognize">图像识别</button>
+    <button class="tab" data-page="prototypes">原型可视化</button>
+    <button class="tab" data-page="results">实验结果</button>
+    <button class="tab" data-page="method">方法架构</button>
+  </nav>
+
+  <main>
+    <!-- 图像识别 -->
+    <section class="page active" id="page-recognize">
+      <div class="grid-2">
+        <div class="card">
+          <h2>输入图像</h2>
+          <div class="dropzone" id="dropzone">
+            <input type="file" id="fileInput" accept="image/*" hidden>
+            <div class="drop-hint" id="dropHint">
+              <div class="drop-icon">＋</div>
+              <p>点击选择或拖拽图片到此处</p>
+              <small>支持 JPG / PNG，VOC 20 类多标签识别</small>
+            </div>
+            <img id="preview" alt="预览" hidden>
+          </div>
+          <div class="samples">
+            <span class="label">示例图片：</span>
+            <div id="sampleList" class="sample-list"></div>
+          </div>
+          <div class="slider-row">
+            <label for="threshold">置信度阈值</label>
+            <input type="range" id="threshold" min="0.1" max="0.9" step="0.05" value="0.5">
+            <span id="thresholdVal" class="mono">0.50</span>
+          </div>
+          <button class="primary-btn" id="predictBtn" disabled>开始识别</button>
+        </div>
+
+        <div class="card">
+          <h2>识别结果</h2>
+          <div id="resultEmpty" class="empty">上传图片后点击“开始识别”查看多标签预测结果</div>
+          <div id="resultPanel" hidden>
+            <div class="detected-block">
+              <div class="block-title">检出的类别 <span class="badge" id="detectedCount">0</span></div>
+              <div id="detectedChips" class="chips"></div>
+            </div>
+            <div class="block-title">20 类置信度分布</div>
+            <div id="probBars" class="prob-bars"></div>
+            <div class="meta-row" id="inferMeta"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 原型可视化 -->
+    <section class="page" id="page-prototypes">
+      <div class="card">
+        <div class="row-between">
+          <div>
+            <h2>类别原型分布：GMM 与 KMeans 拟合对比</h2>
+            <p class="hint">将语义特征投影到前两个主成分；椭圆为 GMM 各高斯分量的协方差（1σ），◆ 为 GMM 原型均值，＋ 为 KMeans 质心。</p>
+          </div>
+          <select id="protoClass"></select>
+        </div>
+        <div class="grid-viz">
+          <div class="canvas-wrap">
+            <canvas id="protoCanvas" width="760" height="520"></canvas>
+          </div>
+          <div class="stats-col">
+            <div class="stat-card"><span>已知正样本数</span><strong id="statN">-</strong></div>
+            <div class="stat-card"><span>GMM 有效分量数</span><strong id="statK">-</strong></div>
+            <div class="stat-card"><span>自适应正则 ε</span><strong id="statReg" class="mono">-</strong></div>
+            <div class="stat-card"><span>原型维度</span><strong>512</strong></div>
+            <div class="legend-box">
+              <div><i class="lg dot-feat"></i>语义特征样本</div>
+              <div><i class="lg ellipse"></i>GMM 分量协方差</div>
+              <div><i class="lg diamond"></i>GMM 原型（均值）</div>
+              <div><i class="lg plus"></i>KMeans 质心</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 实验结果 -->
+    <section class="page" id="page-results">
+      <div class="card">
+        <h2>PASCAL VOC 2007 部分标签实验（测试集 4952 张）</h2>
+        <div id="resultTable"></div>
+        <p class="hint" id="resultFootnote"></p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>已知标签比例 vs mAP</h3>
+          <canvas id="ratioChart" width="560" height="320"></canvas>
+          <div class="legend-inline" id="ratioLegend"></div>
+        </div>
+        <div class="card">
+          <h3>训练收敛曲线（prob=0.5）</h3>
+          <canvas id="curveChart" width="560" height="320"></canvas>
+          <div class="legend-inline" id="curveLegend"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 方法架构 -->
+    <section class="page" id="page-method">
+      <div class="card">
+        <h2>算法流程</h2>
+        <div class="pipeline">
+          <div class="node">输入图像<br><small>224×224</small></div>
+          <div class="arrow">→</div>
+          <div class="node">ResNet-50<br><small>特征提取</small></div>
+          <div class="arrow">→</div>
+          <div class="node">语义解耦<br><small>s<sub>c</sub> = h ⊙ e<sub>c</sub></small></div>
+          <div class="arrow">→</div>
+          <div class="node cluster">
+            <div class="node-title">多分支联合优化</div>
+            <div class="chip-row">
+              <span class="m-chip">Partial BCE</span>
+              <span class="m-chip">ILRB</span>
+              <span class="m-chip hl">PLRB + GMM</span>
+              <span class="m-chip hl">Partial SupCon</span>
+            </div>
+          </div>
+          <div class="arrow">→</div>
+          <div class="node">20 类 logits<br><small>Sigmoid 多标签输出</small></div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>核心模块</h3>
+          <ul class="method-list">
+            <li><b>Partial BCE</b>：仅在已知标签位置计算二元交叉熵，未知位置不产生梯度。</li>
+            <li><b>ILRB</b>：批次内按标签相容性配对，把源图已知正类的语义表示按可学习系数 α 混入目标图对应未知位置，构造混合正样本监督。</li>
+            <li><b>PLRB + GMM</b>：在所有已知正样本上为每个类别拟合高斯混合模型，以高斯均值作为多原型；前向时在未知位置随机采样原型并按可学习系数 β 混合。</li>
+            <li><b>Partial SupCon</b>：在投影归一化后的类别语义上，以已知正样本为锚点/正例、已知负样本为负例，拉近同类、推远异类。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>自适应高斯拟合策略</h3>
+          <ol class="method-list">
+            <li><b>分量降级</b>：有效分量数 k = min(K, ⌊n / 8⌋)，样本不足时自动退化为单分量。</li>
+            <li><b>自适应正则</b>：ε = max(10⁻³, 10⁻² · v̄)，v̄ 为该类特征的维度平均方差，随特征尺度缩放。</li>
+            <li><b>失败重试</b>：拟合异常或出现非有限值时，k ← k−1 且 ε ← 10ε，最多重试 4 次。</li>
+            <li><b>兜底回退</b>：仍失败则回退为类均值原型，保证训练流程不中断。</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    《人工智能》课程论文演示系统 · 学号 202425220730 · 邹炜泉 · 软件工程
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

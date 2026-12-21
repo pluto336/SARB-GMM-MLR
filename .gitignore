@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+outputs/
+data/
+checkpoints/*.pth
+!checkpoints/.gitkeep
+*.log
+.DS_Store
+Thumbs.db
