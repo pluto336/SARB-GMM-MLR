@@ -356,7 +356,7 @@ def main():
         "但仍未超越不含该分支的基线，分析表明批次内每类已知正例稀缺是其瓶颈。50%% 设定下 GMM 模型的 OF1/CF1 为 %s%%/%s%%，"
         "其 mAP 与同配置 100%% 标签的普通 BCE 全监督参考（%s%%）相当并略高，说明 ILRB/PLRB 混合增强在稀疏标注下同时起到了"
         "正则化作用。系统基于 Flask 后端与原生前端实现了图像多标签识别、类别原型（GMM 协方差椭圆）可视化与实验结果展示等功能，"
-        "验证了方法的可用性与可解释性。"
+        "验证了方法的可用性与可解释性。本文全部代码、模型训练脚本、实验结果与演示系统已开源，开源位置：https://github.com/pluto336/SARB-GMM-MLR。"
         % ("%.1f" % km[10], "%.1f" % gmm[10], d_gmm[10],
            "%.1f" % gmm[30], "%.1f" % km[30], "%.1f" % gmm[50], "%.1f" % km[50],
            "%.1f" % ours[10], "%.1f" % probe10 if probe10 is not None else "-",
@@ -494,7 +494,7 @@ def main():
     add_para(doc, "（3）**实验结果页**：以表格与图表展示 4 种方法在 10%/30%/50% 标签比例下的 mAP、OF1、CF1，以及 50% 比例下 mAP 随训练轮次的"
                   "收敛曲线；")
     add_para(doc, "（4）**方法架构页**：以流程图与要点列表说明算法流程、核心模块与自适应高斯拟合策略。后端主要接口如表 2 所示。"
-                  "系统源码、训练与评估代码、实验结果及复现说明均已托管于 GitHub 公开仓库：https://github.com/pluto336/SARB-GMM-MLR。")
+                  "系统开源位置：https://github.com/pluto336/SARB-GMM-MLR（含训练与评估代码、实验结果、原型可视化数据、论文图表及复现说明）。")
     add_table(doc, "表2  演示系统后端 API 接口",
               ["接口", "方法", "功能说明"],
               [["/api/status", "GET", "返回模型加载状态、运行设备与模型元信息"],
@@ -691,7 +691,7 @@ def main():
         pf.line_spacing = 1.2
         r = p.add_run(ref)
         set_run(r, size=9)
-    add_para(doc, "项目源代码：https://github.com/pluto336/SARB-GMM-MLR （完整代码、复现说明、实验结果与演示系统均已提交至该 GitHub 公开仓库）。",
+    add_para(doc, "开源位置：https://github.com/pluto336/SARB-GMM-MLR （完整代码、复现说明、实验结果与演示系统均已提交至该 GitHub 公开仓库）。",
              size=9, before=6, after=0, first_indent=None)
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
