@@ -101,7 +101,7 @@ python app/app.py            # 浏览器打开 http://127.0.0.1:5000
 - 课程论文：`../202425220730_邹炜泉_基于高斯混合原型与监督对比学习的部分标签多标签图像识别.docx / .doc / .pdf`（同时备份于 `paper/`）
 - 演示视频（约 29 秒）：`../DEMO_202425220730_邹炜泉.mp4`
 - 演示模型权重：`checkpoints/best.pth`（50% 标签比例 GMM 原型模型，94.6 MB；因文件较大未纳入 git，随提交文件夹一并提交，可按上文命令重新训练得到）
-- 代码仓库：本地 Git 仓库 `SARB-GMM-MLR`（已提交完整源码、实验汇总与复现说明；远程 GitHub 地址待推送后补充到论文封面）
+- 代码仓库：https://github.com/pluto336/SARB-GMM-MLR （本地 Git 仓库 `SARB-GMM-MLR` 已推送至该 GitHub 公开仓库）
 
 ## 演示系统功能
 

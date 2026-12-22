@@ -179,7 +179,7 @@ def clear_runs(para):
         r._r.getparent().remove(r._r)
 
 
-def fill_cover_field(para, value, width=16):
+def fill_cover_field(para, value, width=16, font_size=15.0):
     runs = para.runs
     keep = []
     for r in runs:
@@ -193,10 +193,10 @@ def fill_cover_field(para, value, width=16):
     left_pad = 1
     text = " " * left_pad + value + " " * pad
     nr = para.add_run(text)
-    set_run(nr, size=15, bold=True, cn="宋体", underline=True)
+    set_run(nr, size=font_size, bold=True, cn="宋体", underline=True)
 
 
-def set_cover(doc, github_text="本地 Git 仓库"):
+def set_cover(doc, github_text="https://github.com/pluto336/SARB-GMM-MLR"):
     paras = doc.paragraphs
     # title
     p3 = paras[3]
@@ -218,7 +218,7 @@ def set_cover(doc, github_text="本地 Git 仓库"):
         elif t.startswith("学号:"):
             fill_cover_field(para, "202425220730")
         elif t.startswith("Github网址"):
-            fill_cover_field(para, github_text)
+            fill_cover_field(para, github_text, width=36, font_size=11.0)
         elif t.startswith("拟投期刊"):
             fill_cover_field(para, "计算机工程与应用")
         elif t.startswith("提交日期"):
@@ -493,7 +493,8 @@ def main():
                   "椭圆与原型均值（菱形），并叠加同一特征上拟合的 KMeans 质心（十字）作对比，同时展示已知正样本数、有效分量数与自适应正则系数；")
     add_para(doc, "（3）**实验结果页**：以表格与图表展示 4 种方法在 10%/30%/50% 标签比例下的 mAP、OF1、CF1，以及 50% 比例下 mAP 随训练轮次的"
                   "收敛曲线；")
-    add_para(doc, "（4）**方法架构页**：以流程图与要点列表说明算法流程、核心模块与自适应高斯拟合策略。后端主要接口如表 2 所示。")
+    add_para(doc, "（4）**方法架构页**：以流程图与要点列表说明算法流程、核心模块与自适应高斯拟合策略。后端主要接口如表 2 所示。"
+                  "系统源码、训练与评估代码、实验结果及复现说明均已托管于 GitHub 公开仓库：https://github.com/pluto336/SARB-GMM-MLR。")
     add_table(doc, "表2  演示系统后端 API 接口",
               ["接口", "方法", "功能说明"],
               [["/api/status", "GET", "返回模型加载状态、运行设备与模型元信息"],
@@ -663,8 +664,9 @@ def main():
                   "以单一随机种子训练 20 轮，超参数未做充分搜索，结论的统计显著性仍需多轮重复实验检验，且全监督参考仅采用同配置普通 BCE，"
                   "未做针对性调优，不能视为绝对性能上界；"
                   "（4）**伪标签噪声与覆盖偏差**：PLRB 对所有未知位置一律按正类伪标签处理，当未知位置实际为负时可能引入噪声，尾部类别的"
-                  "原型估计也更容易受少量样本影响；（5）**演示系统仍为本地运行**：代码已在本地完成 Git 版本管理与提交，尚未推送至 GitHub "
-                  "公网仓库，后续需补充远程仓库链接并完善部署说明。")
+                  "原型估计也更容易受少量样本影响；（5）**演示系统仍为本地运行**：代码与实验结果已推送至 GitHub 公开仓库 "
+                  "（https://github.com/pluto336/SARB-GMM-MLR），但受单文件大小限制，模型权重未纳入 Git 版本管理，需按 README 重新训练或"
+                  "另附权重文件；系统尚未部署到公网服务器提供在线访问。")
 
     # ---------------- references
     add_h1(doc, "参 考 文 献")
@@ -689,7 +691,7 @@ def main():
         pf.line_spacing = 1.2
         r = p.add_run(ref)
         set_run(r, size=9)
-    add_para(doc, "项目源代码：本地 Git 仓库 SARB-GMM-MLR（完整代码、复现说明与演示系统随课程报告提交，封面 Github 网址待推送后补充）。",
+    add_para(doc, "项目源代码：https://github.com/pluto336/SARB-GMM-MLR （完整代码、复现说明、实验结果与演示系统均已提交至该 GitHub 公开仓库）。",
              size=9, before=6, after=0, first_indent=None)
 
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
